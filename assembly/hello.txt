@@ -1,0 +1,21 @@
+.MODEL SMALL
+.STACK 100H
+.DATA
+
+STRING DB 'HELLO WORLD$', 0
+
+.CODE
+MAIN PROC FAR
+    MOV AX, @DATA        ; Load the address of the data segment
+    MOV DS, AX           ; Initialize the data segment
+
+    LEA DX, STRING       ; Load the address of the string into DX
+
+    MOV AH, 09H          ; DOS function 09h (Display string)
+    INT 21H              ; Call DOS interrupt
+
+    MOV AH, 4CH          ; DOS function 4Ch (Terminate program)
+    INT 21H              ; Call DOS interrupt
+
+MAIN ENDP
+END MAIN

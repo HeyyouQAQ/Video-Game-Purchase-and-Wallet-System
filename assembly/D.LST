@@ -1,0 +1,566 @@
+Microsoft (R) Macro Assembler Version 5.00                  4/29/25 14:49:18
+                                                             Page     1-1
+
+
+
+gameShop.txt(218): warning A4085: End of file, no END directive
+Microsoft (R) Macro Assembler Version 5.00                  4/29/25 14:49:18
+                                                             Page     1-1
+
+
+       1				section .data 
+gameShop.txt(1): error A2105: Expected: instruction or directive
+       2				    ; Menu and prompt strings 
+       3 0000  57 65 6C 63 6F 6D 65	    welcome_msg      db 'Welcome to the
+					 Video Game E-Wallet System!', 0xA, 0 
+       4       20 74 6F 20 74 68 65	
+       5       20 56 69 64 65 6F 20	
+       6       47 61 6D 65 20 45 2D	
+       7       57 61 6C 6C 65 74 20	
+       8       53 79 73 74 65 6D 21	
+gameShop.txt(3): error A2086: Data emitted with no segment
+       9       00 00			
+gameShop.txt(3): error A2086: Data emitted with no segment
+      10 002C  43 68 6F 6F 73 65 20	    menu_prompt      db 'Choose an oper
+					ation:', 0xA 
+      11       61 6E 20 6F 70 65 72	
+      12       61 74 69 6F 6E 3A 00	
+gameShop.txt(4): error A2086: Data emitted with no segment
+      13 0041  31 2E 20 41 64 64 20	                     db '1. Add Funds t
+					o E-Wallet', 0xA 
+      14       46 75 6E 64 73 20 74	
+      15       6F 20 45 2D 57 61 6C	
+      16       6C 65 74 00		
+gameShop.txt(5): error A2086: Data emitted with no segment
+      17 005A  32 2E 20 43 68 65 63	                     db '2. Check Balan
+					ce', 0xA 
+      18       6B 20 42 61 6C 61 6E	
+      19       63 65 00			
+gameShop.txt(6): error A2086: Data emitted with no segment
+      20 006B  33 2E 20 42 75 79 20	                     db '3. Buy a Game'
+					, 0xA 
+      21       61 20 47 61 6D 65 00	
+gameShop.txt(7): error A2086: Data emitted with no segment
+      22 0079  34 2E 20 45 78 69 74	                     db '4. Exit', 0xA 
+gameShop.txt(8): error A2086: Data emitted with no segment
+      23       00			
+gameShop.txt(8): error A2086: Data emitted with no segment
+      24 0081  45 6E 74 65 72 20 79	                     db 'Enter your cho
+					ice (1-4): ', 0 
+      25       6F 75 72 20 63 68 6F	
+      26       69 63 65 20 28 31 2D	
+      27       34 29 3A 20 00		
+gameShop.txt(9): error A2086: Data emitted with no segment
+      28 009B  45 6E 74 65 72 20 74	    add_funds_prompt db 'Enter the amou
+					nt to add: $', 0 
+      29       68 65 20 61 6D 6F 75	
+      30       6E 74 20 74 6F 20 61	
+      31       64 64 3A 20 24 00	
+gameShop.txt(10): error A2086: Data emitted with no segment
+      32 00B6  43 75 72 72 65 6E 74	    current_balance  db 'Current Balanc
+					e: $', 0 
+      33       20 42 61 6C 61 6E 63	
+      34       65 3A 20 24 00		
+gameShop.txt(11): error A2086: Data emitted with no segment
+Microsoft (R) Macro Assembler Version 5.00                  4/29/25 14:49:18
+                                                             Page     1-2
+
+
+      35 00C9  45 6E 74 65 72 20 74	    game_price_prompt db 'Enter the gam
+					e price: $', 0 
+      36       68 65 20 67 61 6D 65	
+      37       20 70 72 69 63 65 3A	
+      38       20 24 00			
+gameShop.txt(12): error A2086: Data emitted with no segment
+      39 00E1  49 6E 73 75 66 66 69	    insufficient_funds db 'Insufficient
+					 funds! You need $', 0 
+      40       63 69 65 6E 74 20 66	
+      41       75 6E 64 73 21 20 59	
+      42       6F 75 20 6E 65 65 64	
+      43       20 24 00			
+gameShop.txt(13): error A2086: Data emitted with no segment
+      44 0100  52 65 6D 61 69 6E 69	    remaining_balance db 'Remaining Bal
+					ance: $', 0 
+      45       6E 67 20 42 61 6C 61	
+      46       6E 63 65 3A 20 24 00	
+gameShop.txt(14): error A2086: Data emitted with no segment
+      47 0115  50 75 72 63 68 61 73	    success_purchase db 'Purchase succe
+					ssful!', 0xA, 0 
+      48       65 20 73 75 63 63 65	
+      49       73 73 66 75 6C 21 00	
+gameShop.txt(15): error A2086: Data emitted with no segment
+      50       00			
+gameShop.txt(15): error A2086: Data emitted with no segment
+      51 012B  49 6E 76 61 6C 69 64	    invalid_choice   db 'Invalid choice
+					. Please enter 1-4.', 0xA, 0 
+      52       20 63 68 6F 69 63 65	
+      53       2E 20 50 6C 65 61 73	
+      54       65 20 65 6E 74 65 72	
+      55       20 31 2D 34 2E 00 00	
+gameShop.txt(16): error A2086: Data emitted with no segment
+      56 014E  49 6E 76 61 6C 69 64	    invalid_input    db 'Invalid input.
+					 Please enter a valid number.', 0xA, 0 
+      57       20 69 6E 70 75 74 2E	
+      58       20 50 6C 65 61 73 65	
+      59       20 65 6E 74 65 72 20	
+      60       61 20 76 61 6C 69 64	
+      61       20 6E 75 6D 62 65 72	
+      62       2E 00 00			
+gameShop.txt(17): error A2086: Data emitted with no segment
+      63 017B  57 6F 75 6C 64 20 79	    try_again        db 'Would you like
+					 to perform another transaction? (y/n):
+					 ', 0 
+      64       6F 75 20 6C 69 6B 65	
+      65       20 74 6F 20 70 65 72	
+      66       66 6F 72 6D 20 61 6E	
+      67       6F 74 68 65 72 20 74	
+      68       72 61 6E 73 61 63 74	
+      69       69 6F 6E 3F 20 28 79	
+      70       2F 6E 29 3A 20 00	
+gameShop.txt(18): error A2086: Data emitted with no segment
+      71 01B2  00 00			    newline          db 0xA, 0 
+gameShop.txt(19): error A2009: Symbol not defined: XA
+Microsoft (R) Macro Assembler Version 5.00                  4/29/25 14:49:18
+                                                             Page     1-3
+
+
+      72				 
+      73				section .bss 
+gameShop.txt(21): error A2105: Expected: instruction or directive
+      74				    ; Buffers for input and numeric val
+					ues 
+      75				    choice           resb 2 
+gameShop.txt(23): error A2105: Expected: instruction or directive
+      76				    input_buffer     resb 32 
+gameShop.txt(24): error A2105: Expected: instruction or directive
+      77				    funds_to_add     resq 1 
+gameShop.txt(25): error A2105: Expected: instruction or directive
+      78				    game_price       resq 1 
+gameShop.txt(26): error A2105: Expected: instruction or directive
+      79				    balance          resq 1       ; Ini
+					tial balance (starts at 0) 
+gameShop.txt(27): error A2105: Expected: instruction or directive
+      80				 
+      81				section .text 
+gameShop.txt(29): error A2105: Expected: instruction or directive
+      82				    global _start 
+gameShop.txt(30): error A2105: Expected: instruction or directive
+      83				 
+      84 01B4				_start: 
+gameShop.txt(32): error A2062: Missing or unreachable CS
+      85				    ; Initialize balance to 0 
+      86 01B4  9B DB E3			    finit 
+gameShop.txt(34): error A2086: Data emitted with no segment
+      87 01B7  9B D9 EE			    fldz 
+gameShop.txt(35): error A2086: Data emitted with no segment
+      88 01BA  9B D9 1E 0008 U		    fstp qword [balance] 
+gameShop.txt(36): error A2009: Symbol not defined: BALANCE
+      89				 
+      90				    ; Display welcome message 
+      91 01BF  C7 06 0000 U 0004	    mov eax, 4 
+gameShop.txt(39): error A2009: Symbol not defined: EAX
+      92 01C5  C7 06 0000 U 0001	    mov ebx, 1 
+gameShop.txt(40): error A2009: Symbol not defined: EBX
+      93				    mov ecx, welcome_msg 
+gameShop.txt(41): error A2009: Symbol not defined: ECX
+      94 01CB  C7 06 0000 U 002A	    mov edx, 42 
+gameShop.txt(42): error A2009: Symbol not defined: EDX
+      95 01D1  CD 00			    int 0x80 
+gameShop.txt(43): error A2009: Symbol not defined: X80
+      96				 
+      97				main_loop: 
+gameShop.txt(45): error A2062: Missing or unreachable CS
+      98				    ; Display menu 
+      99 01D3  E8 03A9			    call display_menu 
+gameShop.txt(47): error A2086: Data emitted with no segment
+     100				 
+     101				    ; Read user choice 
+     102 01D6  C7 06 0000 U 0003	    mov eax, 3 
+gameShop.txt(50): error A2009: Symbol not defined: EAX
+     103 01DC  C7 06 0000 U 0000	    mov ebx, 0 
+gameShop.txt(51): error A2009: Symbol not defined: EBX
+Microsoft (R) Macro Assembler Version 5.00                  4/29/25 14:49:18
+                                                             Page     1-4
+
+
+     104				    mov ecx, choice 
+gameShop.txt(52): error A2009: Symbol not defined: ECX
+     105 01E2  C7 06 0000 U 0002	    mov edx, 2 
+gameShop.txt(53): error A2009: Symbol not defined: EDX
+     106 01E8  CD 00			    int 0x80 
+gameShop.txt(54): error A2009: Symbol not defined: X80
+     107				 
+     108				    ; Process choice 
+     109 01EA  83 3E 0001 U 31		    cmp byte [choice], '1' 
+gameShop.txt(57): error A2009: Symbol not defined: CHOICE
+     110 01EF  74 3D			    je add_funds 
+gameShop.txt(58): error A2086: Data emitted with no segment
+     111 01F1  83 3E 0001 U 32		    cmp byte [choice], '2' 
+gameShop.txt(59): error A2009: Symbol not defined: CHOICE
+     112 01F6  74 94			    je check_balance 
+gameShop.txt(60): error A2053: Jump out of range by 29 byte(s)
+     113 01F8  83 3E 0001 U 33		    cmp byte [choice], '3' 
+gameShop.txt(61): error A2009: Symbol not defined: CHOICE
+     114 01FD  74 B4			    je buy_game 
+gameShop.txt(62): error A2053: Jump out of range by 54 byte(s)
+     115 01FF  83 3E 0001 U 34		    cmp byte [choice], '4' 
+gameShop.txt(63): error A2009: Symbol not defined: CHOICE
+     116 0204  74 9B			    je exit_program 
+gameShop.txt(64): error A2053: Jump out of range by 278 byte(s)
+     117				 
+     118				    ; Invalid choice 
+     119 0206  C7 06 0000 U 0004	    mov eax, 4 
+gameShop.txt(67): error A2009: Symbol not defined: EAX
+     120 020C  C7 06 0000 U 0001	    mov ebx, 1 
+gameShop.txt(68): error A2009: Symbol not defined: EBX
+     121				    mov ecx, invalid_choice 
+gameShop.txt(69): error A2009: Symbol not defined: ECX
+     122 0212  C7 06 0000 U 0020	    mov edx, 32 
+gameShop.txt(70): error A2009: Symbol not defined: EDX
+     123 0218  CD 00			    int 0x80 
+gameShop.txt(71): error A2009: Symbol not defined: X80
+     124 021A  EB BD			    jmp main_loop 
+gameShop.txt(72): error A2086: Data emitted with no segment
+     125				 
+     126				add_funds: 
+gameShop.txt(74): error A2062: Missing or unreachable CS
+     127				    ; Prompt for amount to add 
+     128 021C  C7 06 0000 U 0004	    mov eax, 4 
+gameShop.txt(76): error A2009: Symbol not defined: EAX
+     129 0222  C7 06 0000 U 0001	    mov ebx, 1 
+gameShop.txt(77): error A2009: Symbol not defined: EBX
+     130				    mov ecx, add_funds_prompt 
+gameShop.txt(78): error A2009: Symbol not defined: ECX
+     131 0228  C7 06 0000 U 0019	    mov edx, 25 
+gameShop.txt(79): error A2009: Symbol not defined: EDX
+     132 022E  CD 00			    int 0x80 
+gameShop.txt(80): error A2009: Symbol not defined: X80
+     133				 
+Microsoft (R) Macro Assembler Version 5.00                  4/29/25 14:49:18
+                                                             Page     1-5
+
+
+     134				    ; Read input (simplified; assumes v
+					alid number) 
+     135 0230  C7 06 0000 U 0003	    mov eax, 3 
+gameShop.txt(83): error A2009: Symbol not defined: EAX
+     136 0236  C7 06 0000 U 0000	    mov ebx, 0 
+gameShop.txt(84): error A2009: Symbol not defined: EBX
+     137				    mov ecx, input_buffer 
+gameShop.txt(85): error A2009: Symbol not defined: ECX
+     138 023C  C7 06 0000 U 0020	    mov edx, 32 
+gameShop.txt(86): error A2009: Symbol not defined: EDX
+     139 0242  CD 00			    int 0x80 
+gameShop.txt(87): error A2009: Symbol not defined: X80
+     140				 
+     141				    ; Convert input to float (placehold
+					er) 
+     142 0244  9B DB E3			    finit 
+gameShop.txt(90): error A2086: Data emitted with no segment
+     143 0247  9B D9 06 0008 U		    fld qword [input_buffer]   ; In rea
+					lity, parse string to float 
+gameShop.txt(91): error A2009: Symbol not defined: INPUT_BUFFER
+     144 024C  9B D9 06 0008 U		    fld qword [balance] 
+gameShop.txt(92): error A2009: Symbol not defined: BALANCE
+     145				    faddp st1, st0             ; Add in
+					put to balance 
+gameShop.txt(93): error A2009: Symbol not defined: ST1
+     146 0251  9B D9 1E 0008 U		    fstp qword [balance]       ; Store 
+					new balance 
+gameShop.txt(94): error A2009: Symbol not defined: BALANCE
+     147				 
+     148				    ; Display updated balance 
+     149 0256  C7 06 0000 U 0004	    mov eax, 4 
+gameShop.txt(97): error A2009: Symbol not defined: EAX
+     150 025C  C7 06 0000 U 0001	    mov ebx, 1 
+gameShop.txt(98): error A2009: Symbol not defined: EBX
+     151				    mov ecx, current_balance 
+gameShop.txt(99): error A2009: Symbol not defined: ECX
+     152 0262  C7 06 0000 U 0011	    mov edx, 17 
+gameShop.txt(100): error A2009: Symbol not defined: EDX
+     153 0268  CD 00			    int 0x80 
+gameShop.txt(101): error A2009: Symbol not defined: X80
+     154 026A  E8 03C4			    call print_float 
+gameShop.txt(102): error A2086: Data emitted with no segment
+     155 026D  E9 0359			    jmp ask_repeat 
+gameShop.txt(103): error A2086: Data emitted with no segment
+     156				 
+     157				check_balance: 
+gameShop.txt(105): error A2062: Missing or unreachable CS
+     158				    ; Display current balance 
+     159 0270  C7 06 0000 U 0004	    mov eax, 4 
+gameShop.txt(107): error A2009: Symbol not defined: EAX
+     160 0276  C7 06 0000 U 0001	    mov ebx, 1 
+gameShop.txt(108): error A2009: Symbol not defined: EBX
+     161				    mov ecx, current_balance 
+gameShop.txt(109): error A2009: Symbol not defined: ECX
+Microsoft (R) Macro Assembler Version 5.00                  4/29/25 14:49:18
+                                                             Page     1-6
+
+
+     162 027C  C7 06 0000 U 0011	    mov edx, 17 
+gameShop.txt(110): error A2009: Symbol not defined: EDX
+     163 0282  CD 00			    int 0x80 
+gameShop.txt(111): error A2009: Symbol not defined: X80
+     164 0284  E8 03C4			    call print_float 
+gameShop.txt(112): error A2086: Data emitted with no segment
+     165 0287  E9 0359			    jmp ask_repeat 
+gameShop.txt(113): error A2086: Data emitted with no segment
+     166				 
+     167				buy_game: 
+gameShop.txt(115): error A2062: Missing or unreachable CS
+     168				    ; Prompt for game price 
+     169 028A  C7 06 0000 U 0004	    mov eax, 4 
+gameShop.txt(117): error A2009: Symbol not defined: EAX
+     170 0290  C7 06 0000 U 0001	    mov ebx, 1 
+gameShop.txt(118): error A2009: Symbol not defined: EBX
+     171				    mov ecx, game_price_prompt 
+gameShop.txt(119): error A2009: Symbol not defined: ECX
+     172 0296  C7 06 0000 U 0017	    mov edx, 23 
+gameShop.txt(120): error A2009: Symbol not defined: EDX
+     173 029C  CD 00			    int 0x80 
+gameShop.txt(121): error A2009: Symbol not defined: X80
+     174				 
+     175				    ; Read input (simplified) 
+     176 029E  C7 06 0000 U 0003	    mov eax, 3 
+gameShop.txt(124): error A2009: Symbol not defined: EAX
+     177 02A4  C7 06 0000 U 0000	    mov ebx, 0 
+gameShop.txt(125): error A2009: Symbol not defined: EBX
+     178				    mov ecx, input_buffer 
+gameShop.txt(126): error A2009: Symbol not defined: ECX
+     179 02AA  C7 06 0000 U 0020	    mov edx, 32 
+gameShop.txt(127): error A2009: Symbol not defined: EDX
+     180 02B0  CD 00			    int 0x80 
+gameShop.txt(128): error A2009: Symbol not defined: X80
+     181				 
+     182				    ; Convert input to float (placehold
+					er) 
+     183 02B2  9B DB E3			    finit 
+gameShop.txt(131): error A2086: Data emitted with no segment
+     184 02B5  9B D9 06 0008 U		    fld qword [input_buffer]   ; Game p
+					rice 
+gameShop.txt(132): error A2009: Symbol not defined: INPUT_BUFFER
+     185 02BA  9B D9 06 0008 U		    fld qword [balance]        ; Curren
+					t balance 
+gameShop.txt(133): error A2009: Symbol not defined: BALANCE
+     186				    fcomip st1                 ; Compar
+					e balance and price 
+gameShop.txt(134): error A2105: Expected: instruction or directive
+     187 02BF  72 75			    jb insufficient            ; Jump i
+					f balance < price 
+gameShop.txt(135): error A2086: Data emitted with no segment
+     188				 
+     189				    ; Sufficient funds: subtract price 
+					from balance 
+Microsoft (R) Macro Assembler Version 5.00                  4/29/25 14:49:18
+                                                             Page     1-7
+
+
+     190				    fsubp st1, st0 
+gameShop.txt(138): error A2009: Symbol not defined: ST1
+     191 02C1  9B D9 1E 0008 U		    fstp qword [balance] 
+gameShop.txt(139): error A2009: Symbol not defined: BALANCE
+     192				 
+     193				    ; Display success message 
+     194 02C6  C7 06 0000 U 0004	    mov eax, 4 
+gameShop.txt(142): error A2009: Symbol not defined: EAX
+     195 02CC  C7 06 0000 U 0001	    mov ebx, 1 
+gameShop.txt(143): error A2009: Symbol not defined: EBX
+     196				    mov ecx, success_purchase 
+gameShop.txt(144): error A2009: Symbol not defined: ECX
+     197 02D2  C7 06 0000 U 0014	    mov edx, 20 
+gameShop.txt(145): error A2009: Symbol not defined: EDX
+     198 02D8  CD 00			    int 0x80 
+gameShop.txt(146): error A2009: Symbol not defined: X80
+     199				 
+     200				    ; Display remaining balance 
+     201 02DA  C7 06 0000 U 0004	    mov eax, 4 
+gameShop.txt(149): error A2009: Symbol not defined: EAX
+     202 02E0  C7 06 0000 U 0001	    mov ebx, 1 
+gameShop.txt(150): error A2009: Symbol not defined: EBX
+     203				    mov ecx, remaining_balance 
+gameShop.txt(151): error A2009: Symbol not defined: ECX
+     204 02E6  C7 06 0000 U 0014	    mov edx, 20 
+gameShop.txt(152): error A2009: Symbol not defined: EDX
+     205 02EC  CD 00			    int 0x80 
+gameShop.txt(153): error A2009: Symbol not defined: X80
+     206 02EE  E8 03C4			    call print_float 
+gameShop.txt(154): error A2086: Data emitted with no segment
+     207 02F1  EB 66 90			    jmp ask_repeat 
+gameShop.txt(155): error A2086: Data emitted with no segment
+     208				 
+     209				insufficient: 
+gameShop.txt(157): error A2062: Missing or unreachable CS
+     210				    ; Calculate needed funds 
+     211				    fsubp st1, st0             ; price 
+					- balance 
+gameShop.txt(159): error A2009: Symbol not defined: ST1
+     212 02F4  9B D9 E1			    fabs                       ; Ensure
+					 positive value 
+gameShop.txt(160): error A2086: Data emitted with no segment
+     213				 
+     214				    ; Display insufficient funds messag
+					e 
+     215 02F7  C7 06 0000 U 0004	    mov eax, 4 
+gameShop.txt(163): error A2009: Symbol not defined: EAX
+     216 02FD  C7 06 0000 U 0001	    mov ebx, 1 
+gameShop.txt(164): error A2009: Symbol not defined: EBX
+     217				    mov ecx, insufficient_funds 
+gameShop.txt(165): error A2009: Symbol not defined: ECX
+     218 0303  C7 06 0000 U 001F	    mov edx, 31 
+gameShop.txt(166): error A2009: Symbol not defined: EDX
+     219 0309  CD 00			    int 0x80 
+gameShop.txt(167): error A2009: Symbol not defined: X80
+Microsoft (R) Macro Assembler Version 5.00                  4/29/25 14:49:18
+                                                             Page     1-8
+
+
+     220				 
+     221				    ; Display amount needed 
+     222 030B  E8 03C4			    call print_float 
+gameShop.txt(170): error A2086: Data emitted with no segment
+     223 030E  EB 49 90			    jmp ask_repeat 
+gameShop.txt(171): error A2086: Data emitted with no segment
+     224				 
+     225				ask_repeat: 
+gameShop.txt(173): error A2062: Missing or unreachable CS
+     226				    ; Ask if user wants another transac
+					tion 
+     227 0311  C7 06 0000 U 0004	    mov eax, 4 
+gameShop.txt(175): error A2009: Symbol not defined: EAX
+     228 0317  C7 06 0000 U 0001	    mov ebx, 1 
+gameShop.txt(176): error A2009: Symbol not defined: EBX
+     229				    mov ecx, try_again 
+gameShop.txt(177): error A2009: Symbol not defined: ECX
+     230 031D  C7 06 0000 U 0034	    mov edx, 52 
+gameShop.txt(178): error A2009: Symbol not defined: EDX
+     231 0323  CD 00			    int 0x80 
+gameShop.txt(179): error A2009: Symbol not defined: X80
+     232				 
+     233				    ; Read response 
+     234 0325  C7 06 0000 U 0003	    mov eax, 3 
+gameShop.txt(182): error A2009: Symbol not defined: EAX
+     235 032B  C7 06 0000 U 0000	    mov ebx, 0 
+gameShop.txt(183): error A2009: Symbol not defined: EBX
+     236				    mov ecx, input_buffer 
+gameShop.txt(184): error A2009: Symbol not defined: ECX
+     237 0331  C7 06 0000 U 0002	    mov edx, 2 
+gameShop.txt(185): error A2009: Symbol not defined: EDX
+     238 0337  CD 00			    int 0x80 
+gameShop.txt(186): error A2009: Symbol not defined: X80
+     239				 
+     240				    ; Check response 
+     241 0339  83 3E 0001 U 79		    cmp byte [input_buffer], 'y' 
+gameShop.txt(189): error A2009: Symbol not defined: INPUT_BUFFER
+     242 033E  74 D9			    je main_loop 
+gameShop.txt(190): error A2053: Jump out of range by 231 byte(s)
+     243 0340  83 3E 0001 U 59		    cmp byte [input_buffer], 'Y' 
+gameShop.txt(191): error A2009: Symbol not defined: INPUT_BUFFER
+     244 0345  74 D9			    je main_loop 
+gameShop.txt(192): error A2053: Jump out of range by 238 byte(s)
+     245				 
+     246				exit_program: 
+gameShop.txt(194): error A2062: Missing or unreachable CS
+     247				    ; Exit 
+     248 0347  C7 06 0000 U 0001	    mov eax, 1 
+gameShop.txt(196): error A2009: Symbol not defined: EAX
+     249				    xor ebx, ebx 
+gameShop.txt(197): error A2009: Symbol not defined: EBX
+     250 034D  CD 00			    int 0x80 
+gameShop.txt(198): error A2009: Symbol not defined: X80
+Microsoft (R) Macro Assembler Version 5.00                  4/29/25 14:49:18
+                                                             Page     1-9
+
+
+     251				 
+     252				display_menu: 
+gameShop.txt(200): error A2062: Missing or unreachable CS
+     253				    ; Display menu 
+     254 034F  C7 06 0000 U 0004	    mov eax, 4 
+gameShop.txt(202): error A2009: Symbol not defined: EAX
+     255 0355  C7 06 0000 U 0001	    mov ebx, 1 
+gameShop.txt(203): error A2009: Symbol not defined: EBX
+     256				    mov ecx, menu_prompt 
+gameShop.txt(204): error A2009: Symbol not defined: ECX
+     257 035B  C7 06 0000 U 0064	    mov edx, 100 
+gameShop.txt(205): error A2009: Symbol not defined: EDX
+     258 0361  CD 00			    int 0x80 
+gameShop.txt(206): error A2009: Symbol not defined: X80
+     259 0363  C3			    ret 
+gameShop.txt(207): error A2086: Data emitted with no segment
+     260				 
+     261				print_float: 
+gameShop.txt(209): error A2062: Missing or unreachable CS
+     262				    ; Placeholder for printing a float 
+					(simplified) 
+     263				    ; In reality, convert float to stri
+					ng and print 
+     264 0364  C7 06 0000 U 0004	    mov eax, 4 
+gameShop.txt(212): error A2009: Symbol not defined: EAX
+     265 036A  C7 06 0000 U 0001	    mov ebx, 1 
+gameShop.txt(213): error A2009: Symbol not defined: EBX
+     266				    mov ecx, newline 
+gameShop.txt(214): error A2009: Symbol not defined: ECX
+     267 0370  C7 06 0000 U 0001	    mov edx, 1 
+gameShop.txt(215): error A2009: Symbol not defined: EDX
+     268 0376  CD 00			    int 0x80 
+gameShop.txt(216): error A2009: Symbol not defined: X80
+     269 0378  C3			    ret 
+gameShop.txt(217): error A2086: Data emitted with no segment
+     270				 
+gameShop.txt(218): warning A4085: End of file, no END directive
+Microsoft (R) Macro Assembler Version 5.00                  4/29/25 14:49:18
+                                                             Symbols-1
+
+
+Symbols:            
+
+                N a m e         	Type	 Value	 Attr
+
+ADD_FUNDS  . . . . . . . . . . .  	L NEAR	022E	
+ADD_FUNDS_PROMPT . . . . . . . .  	L BYTE	009B	
+ASK_REPEAT . . . . . . . . . . .  	L NEAR	0359	
+
+BUY_GAME . . . . . . . . . . . .  	L NEAR	02B4	
+
+CHECK_BALANCE  . . . . . . . . .  	L NEAR	0294	
+CURRENT_BALANCE  . . . . . . . .  	L BYTE	00B6	
+
+DISPLAY_MENU . . . . . . . . . .  	L NEAR	03A9	
+
+EXIT_PROGRAM . . . . . . . . . .  	L NEAR	039B	
+
+GAME_PRICE_PROMPT  . . . . . . .  	L BYTE	00C9	
+
+INSUFFICIENT . . . . . . . . . .  	L NEAR	0336	
+INSUFFICIENT_FUNDS . . . . . . .  	L BYTE	00E1	
+INVALID_CHOICE . . . . . . . . .  	L BYTE	012B	
+INVALID_INPUT  . . . . . . . . .  	L BYTE	014E	
+
+MAIN_LOOP  . . . . . . . . . . .  	L NEAR	01D9	
+MENU_PROMPT  . . . . . . . . . .  	L BYTE	002C	
+
+NEWLINE  . . . . . . . . . . . .  	L BYTE	01B2	
+
+PRINT_FLOAT  . . . . . . . . . .  	L NEAR	03C4	
+
+REMAINING_BALANCE  . . . . . . .  	L BYTE	0100	
+
+SUCCESS_PURCHASE . . . . . . . .  	L BYTE	0115	
+
+TRY_AGAIN  . . . . . . . . . . .  	L BYTE	017B	
+
+WELCOME_MSG  . . . . . . . . . .  	L BYTE	0000	
+
+@FILENAME  . . . . . . . . . . .  	TEXT  gameShop		
+_START . . . . . . . . . . . . .  	L NEAR	01B4	
+
+
+    217 Source  Lines
+    218 Total   Lines
+     23 Symbols
+
+  50612 + 449548 Bytes symbol space free
+
+      1 Warning Errors
+    164 Severe  Errors

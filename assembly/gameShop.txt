@@ -1,0 +1,217 @@
+section .data
+    ; Menu and prompt strings
+    welcome_msg      db 'Welcome to the Video Game E-Wallet System!', 0xA, 0
+    menu_prompt      db 'Choose an operation:', 0xA
+                     db '1. Add Funds to E-Wallet', 0xA
+                     db '2. Check Balance', 0xA
+                     db '3. Buy a Game', 0xA
+                     db '4. Exit', 0xA
+                     db 'Enter your choice (1-4): ', 0
+    add_funds_prompt db 'Enter the amount to add: $', 0
+    current_balance  db 'Current Balance: $', 0
+    game_price_prompt db 'Enter the game price: $', 0
+    insufficient_funds db 'Insufficient funds! You need $', 0
+    remaining_balance db 'Remaining Balance: $', 0
+    success_purchase db 'Purchase successful!', 0xA, 0
+    invalid_choice   db 'Invalid choice. Please enter 1-4.', 0xA, 0
+    invalid_input    db 'Invalid input. Please enter a valid number.', 0xA, 0
+    try_again        db 'Would you like to perform another transaction? (y/n): ', 0
+    newline          db 0xA, 0
+
+section .bss
+    ; Buffers for input and numeric values
+    choice           resb 2
+    input_buffer     resb 32
+    funds_to_add     resq 1
+    game_price       resq 1
+    balance          resq 1       ; Initial balance (starts at 0)
+
+section .text
+    global _start
+
+_start:
+    ; Initialize balance to 0
+    finit
+    fldz
+    fstp qword [balance]
+
+    ; Display welcome message
+    mov eax, 4
+    mov ebx, 1
+    mov ecx, welcome_msg
+    mov edx, 42
+    int 0x80
+
+main_loop:
+    ; Display menu
+    call display_menu
+
+    ; Read user choice
+    mov eax, 3
+    mov ebx, 0
+    mov ecx, choice
+    mov edx, 2
+    int 0x80
+
+    ; Process choice
+    cmp byte [choice], '1'
+    je add_funds
+    cmp byte [choice], '2'
+    je check_balance
+    cmp byte [choice], '3'
+    je buy_game
+    cmp byte [choice], '4'
+    je exit_program
+
+    ; Invalid choice
+    mov eax, 4
+    mov ebx, 1
+    mov ecx, invalid_choice
+    mov edx, 32
+    int 0x80
+    jmp main_loop
+
+add_funds:
+    ; Prompt for amount to add
+    mov eax, 4
+    mov ebx, 1
+    mov ecx, add_funds_prompt
+    mov edx, 25
+    int 0x80
+
+    ; Read input (simplified; assumes valid number)
+    mov eax, 3
+    mov ebx, 0
+    mov ecx, input_buffer
+    mov edx, 32
+    int 0x80
+
+    ; Convert input to float (placeholder)
+    finit
+    fld qword [input_buffer]   ; In reality, parse string to float
+    fld qword [balance]
+    faddp st1, st0             ; Add input to balance
+    fstp qword [balance]       ; Store new balance
+
+    ; Display updated balance
+    mov eax, 4
+    mov ebx, 1
+    mov ecx, current_balance
+    mov edx, 17
+    int 0x80
+    call print_float
+    jmp ask_repeat
+
+check_balance:
+    ; Display current balance
+    mov eax, 4
+    mov ebx, 1
+    mov ecx, current_balance
+    mov edx, 17
+    int 0x80
+    call print_float
+    jmp ask_repeat
+
+buy_game:
+    ; Prompt for game price
+    mov eax, 4
+    mov ebx, 1
+    mov ecx, game_price_prompt
+    mov edx, 23
+    int 0x80
+
+    ; Read input (simplified)
+    mov eax, 3
+    mov ebx, 0
+    mov ecx, input_buffer
+    mov edx, 32
+    int 0x80
+
+    ; Convert input to float (placeholder)
+    finit
+    fld qword [input_buffer]   ; Game price
+    fld qword [balance]        ; Current balance
+    fcomip st1                 ; Compare balance and price
+    jb insufficient            ; Jump if balance < price
+
+    ; Sufficient funds: subtract price from balance
+    fsubp st1, st0
+    fstp qword [balance]
+
+    ; Display success message
+    mov eax, 4
+    mov ebx, 1
+    mov ecx, success_purchase
+    mov edx, 20
+    int 0x80
+
+    ; Display remaining balance
+    mov eax, 4
+    mov ebx, 1
+    mov ecx, remaining_balance
+    mov edx, 20
+    int 0x80
+    call print_float
+    jmp ask_repeat
+
+insufficient:
+    ; Calculate needed funds
+    fsubp st1, st0             ; price - balance
+    fabs                       ; Ensure positive value
+
+    ; Display insufficient funds message
+    mov eax, 4
+    mov ebx, 1
+    mov ecx, insufficient_funds
+    mov edx, 31
+    int 0x80
+
+    ; Display amount needed
+    call print_float
+    jmp ask_repeat
+
+ask_repeat:
+    ; Ask if user wants another transaction
+    mov eax, 4
+    mov ebx, 1
+    mov ecx, try_again
+    mov edx, 52
+    int 0x80
+
+    ; Read response
+    mov eax, 3
+    mov ebx, 0
+    mov ecx, input_buffer
+    mov edx, 2
+    int 0x80
+
+    ; Check response
+    cmp byte [input_buffer], 'y'
+    je main_loop
+    cmp byte [input_buffer], 'Y'
+    je main_loop
+
+exit_program:
+    ; Exit
+    mov eax, 1
+    xor ebx, ebx
+    int 0x80
+
+display_menu:
+    ; Display menu
+    mov eax, 4
+    mov ebx, 1
+    mov ecx, menu_prompt
+    mov edx, 100
+    int 0x80
+    ret
+
+print_float:
+    ; Placeholder for printing a float (simplified)
+    ; In reality, convert float to string and print
+    mov eax, 4
+    mov ebx, 1
+    mov ecx, newline
+    mov edx, 1
+    int 0x80
+    ret
